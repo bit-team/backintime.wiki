@@ -49,9 +49,7 @@ user-callback and other PlugIns
 How to backup Debian/Ubuntu Package selection?
 ++++++++++++++++++++++++++++++++++++++++++++++
 
-There is a user-callback example in
-https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup 
-which will backup all package
+There is a `user-callback example`__ which will backup all package
 selections, sources and repository keys which are necessary to reinstall exactly
 the same packages again. It will even backup whether a package was installed
 manually or automatically because of dependencies.
@@ -61,6 +59,8 @@ it executable with ``chmod 755 ~/.config/backintime/user-callback``
 
 It will run every time a new snapshot is taken. Make sure to include
 ``~/.apt-backup``.
+
+__ https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup 
 
 How to restore Debian/Ubuntu Package selection?
 +++++++++++++++++++++++++++++++++++++++++++++++
