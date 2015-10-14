@@ -50,8 +50,8 @@ How to backup Debian/Ubuntu Package selection?
 ++++++++++++++++++++++++++++++++++++++++++++++
 
 There is a user-callback example in
-http://bazaar.launchpad.net/~bit-team/backintime/user-
-callback/view/head:/user-callback.apt-backup which will backup all package
+https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup 
+which will backup all package
 selections, sources and repository keys which are necessary to reinstall exactly
 the same packages again. It will even backup whether a package was installed
 manually or automatically because of dependencies.
