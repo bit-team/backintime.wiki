@@ -225,7 +225,9 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
 
 #) You can test if everything is done by enter this
 
-     ``ssh <REMOTE_USER>@<MBWE> cp --help'``
+   .. code:: bash
+
+      ssh <REMOTE_USER>@<MBWE> cp --help'
      
    The output should look like:
    
@@ -405,7 +407,7 @@ that case. Then run ``crontab -e``
 
 For daily snapshots on 2AM and ``--checksum`` every Sunday add:
 
-  .. code:: bash
+.. code::
 
     # min hour day month dayOfWeek command
     0 2 * * 1-6 nice -n 19 ionice -c2 -n7 /usr/bin/backintime --backup-job >/dev/null 2>&1
@@ -413,7 +415,7 @@ For daily snapshots on 2AM and ``--checksum`` every Sunday add:
 
 For ``--checksum`` only at first Sunday per month add:
 
-  .. code:: bash
+.. code::
 
    #min hour day month dayOfWeek command
    0 2 * * 1-6 nice -n 19 ionice -c2 -n7 /usr/bin/backintime --backup-job >/dev/null 2>&1
@@ -452,9 +454,12 @@ If you don't need them any more you can delete those files. Open a terminal
 and run:
 
 .. code:: bash
+
     find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}"
 
 Check if this correctly listed all those files you want to delete and than run:
 
 .. code:: bash
+
     find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
+
