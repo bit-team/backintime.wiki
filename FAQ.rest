@@ -73,11 +73,11 @@ your system after a disaster/on a new machine.
 
 #) install backintime-qt4 from our PPA
 
-    ``sudo add-apt-repository ppa:bit-team/stable``
+   .. code:: bash
 
-    ``sudo apt-get update``
-
-    ``sudo apt-get install backintime-qt4``
+      sudo add-apt-repository ppa:bit-team/stable
+      sudo apt-get update
+      sudo apt-get install backintime-qt4
 
 #) connect your external drive with the snapshots
 
@@ -94,31 +94,38 @@ your system after a disaster/on a new machine.
 
 #) copy your repositories with
 
-    ``sudo cp ~/.apt-backup/sources.list.d/* /etc/apt/sources.list.d/``
+   .. code:: bash
+
+      sudo cp ~/.apt-backup/sources.list.d/* /etc/apt/sources.list.d/
 
 #) restore apt-keys for your PPA's with
 
-    ``sudo apt-key add ~/.apt-backup/repo.keys``
+   .. code:: bash
+
+      sudo apt-key add ~/.apt-backup/repo.keys
 
 #) install and update dselect with
 
-    ``sudo apt-get install dselect``
+   .. code:: bash
 
-    ``sudo dselect update install``
+      sudo apt-get install dselect
+      sudo dselect update install
 
 #) Make some *housecleaning* in ``~/.apt-backup/package.list``.
    For example you don't want to install the old kernal again.
    So run
 
-    ``sed -e "/^linux-\(image\|headers\)/d" -i ~/.apt-backup/package.list``
+   .. code:: bash
+
+      sed -e "/^linux-\(image\|headers\)/d" -i ~/.apt-backup/package.list
 
 #) install your old packages again with
 
-    ``sudo apt-get update``
+   .. code:: bash
 
-    ``sudo dpkg --set-selections < ~/.apt-backup/package.list``
-
-    ``sudo apt-get dselect-upgrade``
+      sudo apt-get update
+      sudo dpkg --set-selections < ~/.apt-backup/package.list
+      sudo apt-get dselect-upgrade
 
 #) If you used the new script which uses apt-mark to backup
    package selection proceed with next step. (there should be
@@ -126,9 +133,10 @@ your system after a disaster/on a new machine.
    /pkg_manual.list``). Otherwise you can stop here.
    Restore package selection with
 
-    ``sudo apt-mark auto $(cat ~/.apt-backup/pkg_auto.list)``
+   .. code:: bash
 
-    ``sudo apt-mark manual $(cat ~/.apt-backup/pkg_manual.list)``
+      sudo apt-mark auto $(cat ~/.apt-backup/pkg_auto.list)
+      sudo apt-mark manual $(cat ~/.apt-backup/pkg_manual.list)
 
 
 Hardware-specific
@@ -187,17 +195,17 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
       chown <REMOTE_USER> /shares/<REMOTE_USER>
       chmod 700 /shares/<REMOTE_USER>
       /opt/bin/nano /etc/passwd
-        change the line
-        <REMOTE_USER>:x:503:1000:Linux User,,,:/shares:/bin/sh
-        to
-        <REMOTE_USER>:x:503:1000:Linux User,,,:/shares/<REMOTE_USER>:/opt/bin/bash
-        save and exit by press CTRL+O and CTRL+X
-    exit
+        #change the line
+        #<REMOTE_USER>:x:503:1000:Linux User,,,:/shares:/bin/sh
+        #to
+        #<REMOTE_USER>:x:503:1000:Linux User,,,:/shares/<REMOTE_USER>:/opt/bin/bash
+        #save and exit by press CTRL+O and CTRL+X
+      exit
 
 #) Next create the ssh-key for your local user.
    In terminal
    
-   .. code::
+   .. code:: bash
    
       ssh <REMOTE_USER>@<MBWE>
       mkdir .ssh
@@ -443,8 +451,10 @@ default setting to prevent overriding files on restore.
 If you don't need them any more you can delete those files. Open a terminal
 and run:
 
-    ``find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}"``
+.. code:: bash
+    find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}"
 
 Check if this correctly listed all those files you want to delete and than run:
 
-    ``find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete``
+.. code:: bash
+    find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
