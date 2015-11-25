@@ -1,0 +1,6 @@
+# editor backup
+*~
+*.sic
+
+# compressed files
+*.gz
