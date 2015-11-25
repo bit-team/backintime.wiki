@@ -60,7 +60,7 @@ it executable with ``chmod 755 ~/.config/backintime/user-callback``
 It will run every time a new snapshot is taken. Make sure to include
 ``~/.apt-backup``.
 
-__ https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup 
+__ https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup
 
 How to restore Debian/Ubuntu Package selection?
 +++++++++++++++++++++++++++++++++++++++++++++++
@@ -146,7 +146,73 @@ How to use Synology DSM 5 with BIT over SSH
 +++++++++++++++++++++++++++++++++++++++++++
 
 `Decembry Quentin`_ wrote a `very good wiki on how to use Synology DSM 5 with
-BackInTime`__.
+BackInTime`__. This wiki seems to be down. So I'll add the content in here.
+
+**Issue**
+
+BackInTime cannot use Synology DSM 5 because the SSH connection to the NAS
+refers to a different root file system than SFTP does. With SSH you access the
+real root, with SFTP you access a fake root (/volume1)
+
+**Solution**
+
+Mount /volume1/backups to /volume1/volume1/backups
+
+**HowTo**
+
+#) Make a new volume named ``volume1`` (if it doesn't exist yet)
+#) Enable User Home Service (Control Panel / User)
+#) Make a new share named ``backups`` on ``volume1``
+#) Make a new share named ``volume1`` on ``volume1`` (It must be the same name)
+#) Make a new user named ``backup``
+#) Give to user ``backup`` rights Read/Write to share ``backups`` and ``volume1``, permission for FTP
+#) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
+#) Enable SFTP (Control Panel / File Service / FTP / SFTP)
+#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
+#) Log on as root by SSH
+#) Modify the shell of user ``backup``. Set it to ``/bin/sh``
+#) Make a new directory ``/volume1/volume1/backups``
+
+   .. code:: bash
+
+       mkdir /volume1/volume1/backups
+
+#) Mount ``/volume1/backups`` on ``/volume1/volume1/backups``
+
+        mount -o bind /volume1/backups /volume1/volume1/backups
+
+#) To auto-mount it make a script ``/usr/syno/etc/rc.d/S99zzMountBind.sh``
+
+   .. code:: bash
+
+        #!/bin/sh
+
+        start()
+        {
+               /bin/mount -o bind /volume1/backups /volume1/volume1/backups
+        }
+
+        stop()
+        {
+               /bin/umount /volume1/volume1/backups
+        }
+
+        case "$1" in
+               start) start ;;
+               stop) stop ;;
+               *) ;;
+        esac
+
+#) On the workstation on which you try to use BIT make SSH keys for user ``backup``, send the public key to the NAS
+
+   .. code:: bash
+
+        ssh-keygen -t rsa -f ~/.ssh/backup_id_rsa
+        ssh-add ~/.ssh/backup_id_rsa
+        ssh-copy-id -i ~/.ssh/backup_id_rsa.pub backup@<synology-ip>
+        ssh backup@<synology-ip>
+
+#) Now you can use BackInTime to perform your backup to your NAS with the user ``backup``.
 
 .. _Decembry Quentin: https://launchpad.net/~quentin-decembry
 __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
@@ -169,11 +235,11 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
    Under *System | Advanced* you have to enable *SSH Access*. Now you can
    login as root over ssh and install Optware (assuming ``<MBWE>`` is the
    address of your MyBook).
-   
+
    Type in terminal:
-   
+
    .. code:: bash
-   
+
       ssh root@<MBWE> #enter 'welc0me' for password (you should change this by typing 'passwd')
       wget http://mybookworld.wikidot.com/local--files/optware/setup-whitelight.sh
       sh setup-whitelight.sh
@@ -188,9 +254,9 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
    in this How-to) with *Create User Private Share* set to *Yes*.
 
    In terminal:
-   
+
    .. code:: bash
- 
+
       ssh root@<MBWE>
       chown <REMOTE_USER> /shares/<REMOTE_USER>
       chmod 700 /shares/<REMOTE_USER>
@@ -204,9 +270,9 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
 
 #) Next create the ssh-key for your local user.
    In terminal
-   
+
    .. code:: bash
-   
+
       ssh <REMOTE_USER>@<MBWE>
       mkdir .ssh
       chmod 700 .ssh
@@ -228,11 +294,11 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
    .. code:: bash
 
       ssh <REMOTE_USER>@<MBWE> cp --help'
-     
+
    The output should look like:
-   
+
    .. code::
-   
+
       Usage: cp [OPTION]... [-T] SOURCE DEST
         or: cp [OPTION]... SOURCE... DIRECTORY
         or: cp [OPTION]... -t DIRECTORY SOURCE...
@@ -247,9 +313,9 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
 
    But if your output looks like below you are still using the BusyBox and
    will not be able to run backups with BackInTime over ssh:
-   
+
    .. code::
-   
+
        BusyBox v1.1.1 (2009.12.24-08:39+0000) multi-call binary
 
        Usage: cp [OPTION]... SOURCE DEST
@@ -394,7 +460,7 @@ confusing don't hesitate to ask ;)
 How to use checksum to find corrupt files periodically?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Starting with BIT Version 1.0.28 there is a new command line option 
+Starting with BIT Version 1.0.28 there is a new command line option
 ``--checksum`` which will do the same as *Use checksum to detect changes* in
 Options. It will calculate checksums for both the source and the last snapshots
 files and will only use this checksum to decide whether a file has change or
@@ -462,4 +528,3 @@ Check if this correctly listed all those files you want to delete and than run:
 .. code:: bash
 
     find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
-
