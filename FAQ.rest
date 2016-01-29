@@ -214,7 +214,7 @@ Mount /volume1/backups to /volume1/volume1/backups
 
 #) If you are still prompted for your password when running ``ssh backup@<synology-ip>``, check the permissions of the file ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be ``-rw-------``.  If this is not the case, while logged into the NAS as the root user, run the command
 
-    .. code:: bash
+   .. code:: bash
 
         chmod 600 /var/servieces/homes/backup/.ssh/authorized_keys
 
