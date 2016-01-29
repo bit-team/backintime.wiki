@@ -503,7 +503,7 @@ snapshots it should be 3.
 
 Don't be confused on the size of each snapshot. If you right click on
 preferences for a snapshot in a file manager and look for its size, it will
-looks like they are all full snapshots (not incremental). But thats not
+look like they are all full snapshots (not incremental). But thats not
 (necessary) the case.
 
 To get the correct size of each snapshot with respect on the hard-links you
