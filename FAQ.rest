@@ -170,7 +170,7 @@ Mount /volume1/backups to /volume1/volume1/backups
 #) Enable SFTP (Control Panel / File Service / FTP / SFTP)
 #) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
 #) Log on as root by SSH
-#) Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd`` then in the line that begins with ``backup``, replace ``/sbin/nologin`` with ``/bin/sh``)
+#) Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd`` then in the line that begins with ``backup``, replace ``/sbin/nologin`` with ``/bin/sh``, finally save and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
 #) Make a new directory ``/volume1/volume1/backups``
 
    .. code:: bash
