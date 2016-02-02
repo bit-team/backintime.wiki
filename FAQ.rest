@@ -494,7 +494,7 @@ For ``--checksum`` only at first Sunday per month add:
    0 2 * * Sun [ "$(date '+\%d')" -gt 7 ] && nice -n 19 ionice -c2 -n7 /usr/bin/backintime --backup-job >/dev/null 2>&1
    0 2 * * Sun [ "$(date '+\%d')" -le 7 ] && nice -n 19 ionice -c2 -n7 /usr/bin/backintime --checksum --backup-job >/dev/null 2>&1
 
-Press *CTRL+O* to save and *CTRL+X* to exit (maybe different depending on your default text editor).
+Press :kbd:`CTRL` + :kbd:`O` to save and :kbd:`CTRL` + :kbd:`X` to exit (if you editor is `nano`. Maybe different depending on your default text editor).
 
 How can I check if my snapshots are incremental (using hard-links)?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
