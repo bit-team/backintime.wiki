@@ -239,6 +239,25 @@ Mount /volume1/backups to /volume1/volume1/backups
 __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
 
 
+** Using a non-standard port with a Synology NAS **
+If you want to use the Synology NAS with non-standard SSH/SFTP port (standard is 22), you have to change the Port on total 3 places:
+
+#) Control Panel > Terminal: Port = <PORT_NUMBER>
+
+#) Control Panel > FTP > SFTP: Port = <PORT_NUMBER>
+
+#) Backup & Replication > Backup Services > Network Backup Destination: SSH encryption port = <PORT_NUMBER>
+
+
+
+Only if all 3 of them are set to the same port, BackinTime is able to establish the connection.
+As a test, one can run the command
+
+    .. code:: bash
+
+     rsync -rtDHh --checksum --links --no-p --no-g --no-o --info=progress2 --no-i-r --rsh="ssh -p <PORT_NUMBER> -o IdentityFile=/home/<USER>/.ssh/id_rsa" --dry-run --chmod=Du+wx /tmp/<AN_EXISTING_FOLDER> "<USER_ON_DISKSTATION>@<SERVER_IP>:/volume1/Backups/BackinTime" in a terminal (on the client PC).
+
+
 How to use WesterDigital MyBook World Edition with BIT over ssh?
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Device: *WesternDigital MyBook World Edition (white light) version 01.02.14 (WD MBWE)*
