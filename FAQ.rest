@@ -239,7 +239,8 @@ Mount /volume1/backups to /volume1/volume1/backups
 __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
 
 
-** Using a non-standard port with a Synology NAS **
+**Using a non-standard port with a Synology NAS**
+
 If you want to use the Synology NAS with non-standard SSH/SFTP port (standard is 22), you have to change the Port on total 3 places:
 
 #) Control Panel > Terminal: Port = <PORT_NUMBER>
