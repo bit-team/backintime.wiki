@@ -150,7 +150,7 @@ BackInTime`__. This wiki seems to be down. So I'll add the content in here.
 
 **Issue**
 
-BackInTime cannot use Synology DSM 5 because the SSH connection to the NAS
+BackInTime cannot use Synology DSM 5 directly because the SSH connection to the NAS
 refers to a different root file system than SFTP does. With SSH you access the
 real root, with SFTP you access a fake root (/volume1)
 
@@ -160,12 +160,12 @@ Mount /volume1/backups to /volume1/volume1/backups
 
 **HowTo**
 
-#) Make a new volume named ``volume1`` (if it doesn't exist yet)
+#) Make a new volume named ``volume1`` (should already exist, else create it)
 #) Enable User Home Service (Control Panel / User)
 #) Make a new share named ``backups`` on ``volume1``
 #) Make a new share named ``volume1`` on ``volume1`` (It must be the same name)
 #) Make a new user named ``backup``
-#) Give to user ``backup`` rights Read/Write to share ``backups`` and ``volume1``, permission for FTP
+#) Give to user ``backup`` rights Read/Write to share ``backups`` and ``volume1`` and also permission for FTP
 #) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
 #) Enable SFTP (Control Panel / File Service / FTP / SFTP)
 #) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
@@ -211,12 +211,21 @@ Mount /volume1/backups to /volume1/volume1/backups
         ssh-add ~/.ssh/backup_id_rsa
         ssh-copy-id -i ~/.ssh/backup_id_rsa.pub backup@<synology-ip>
         ssh backup@<synology-ip>
+  
+    You might get the following error:
+    .. code:: bash
+        /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+        /usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
+    
+     If so, copy the public key manually to the NAS as root with 
+ ´´scp ~/.ssh/id_rsa.pub root@<synology-ip>:/var/services/homes/backup/.ssh/authorized_keys´´
+ and process the next step
 
 #) If you are still prompted for your password when running ``ssh backup@<synology-ip>``, check the permissions of the file ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be ``-rw-------``.  If this is not the case, while logged into the NAS as the root user, run the command
 
    .. code:: bash
 
-        chmod 600 /var/servieces/homes/backup/.ssh/authorized_keys
+        chmod 600 /var/services/homes/backup/.ssh/authorized_keys
 
 #) Now you can use BackInTime to perform your backup to your NAS with the user ``backup``.
 
