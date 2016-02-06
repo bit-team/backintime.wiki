@@ -212,14 +212,20 @@ Mount /volume1/backups to /volume1/volume1/backups
         ssh-copy-id -i ~/.ssh/backup_id_rsa.pub backup@<synology-ip>
         ssh backup@<synology-ip>
   
-    You might get the following error:
+#) You might get the following error:
+
     .. code:: bash
+
         /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
         /usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
-    
-     If so, copy the public key manually to the NAS as root with 
- ´´scp ~/.ssh/id_rsa.pub root@<synology-ip>:/var/services/homes/backup/.ssh/authorized_keys´´
- and process the next step
+
+#) If so, copy the public key manually to the NAS as root with 
+
+    .. code:: bash
+
+        scp ~/.ssh/id_rsa.pub root@<synology-ip>:/var/services/homes/backup/.ssh/authorized_keys
+
+#) And prceed with the next step
 
 #) If you are still prompted for your password when running ``ssh backup@<synology-ip>``, check the permissions of the file ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be ``-rw-------``.  If this is not the case, while logged into the NAS as the root user, run the command
 
