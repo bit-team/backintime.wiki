@@ -214,24 +214,27 @@ Mount /volume1/backups to /volume1/volume1/backups
   
 #) You might get the following error:
 
-    .. code:: bash
+   .. code:: bash
 
         /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
         /usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
 
 #) If so, copy the public key manually to the NAS as root with 
 
-    .. code:: bash
+   .. code:: bash
 
-        scp ~/.ssh/id_rsa.pub root@<synology-ip>:/var/services/homes/backup/.ssh/authorized_keys
+        scp ~/.ssh/id_rsa.pub backup@<synology-ip>:/var/services/homes/backup/
+        ssh backup@<synology-ip> cat /var/services/homes/backup/id_rsa.pub >> /var/services/homes/backup/.ssh/authorized_keys
+        # you'll still be asked for your password on these both commands
+        # after this you should be able to login password-less
 
-#) And prceed with the next step
+#) And proceed with the next step
 
-#) If you are still prompted for your password when running ``ssh backup@<synology-ip>``, check the permissions of the file ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be ``-rw-------``.  If this is not the case, while logged into the NAS as the root user, run the command
+#) If you are still prompted for your password when running ``ssh backup@<synology-ip>``, check the permissions of the file ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be ``-rw-------``.  If this is not the case, run the command
 
    .. code:: bash
 
-        chmod 600 /var/services/homes/backup/.ssh/authorized_keys
+        ssh backup@<synology-ip> chmod 600 /var/services/homes/backup/.ssh/authorized_keys
 
 #) Now you can use BackInTime to perform your backup to your NAS with the user ``backup``.
 
