@@ -171,6 +171,7 @@ Mount /volume1/backups to /volume1/volume1/backups
 #) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
 #) Log on as root by SSH
 #) Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd`` then navigate to the line that begins with ``backup``, press :kbd:`I` to enter ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
+This step might have to be repeated after a major update of the Synology DSM (i.e. when updating from DSM 5 to DSM 6)!
 #) Make a new directory ``/volume1/volume1/backups``
 
    .. code:: bash
@@ -203,7 +204,7 @@ Mount /volume1/backups to /volume1/volume1/backups
                *) ;;
         esac
 
-   Note: If the folder ``/usr/syno/etc/rc.d`` doesnt exist, check if ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to Synology DSM 6.0beta, the first one did not exist anymore).
+   Note: If the folder ``/usr/syno/etc/rc.d`` doesn't exist, check if ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to Synology DSM 6.0beta, the first one did not exist anymore).
 
 #) On the workstation on which you try to use BIT make SSH keys for user ``backup``, send the public key to the NAS
 
