@@ -203,6 +203,8 @@ Mount /volume1/backups to /volume1/volume1/backups
                *) ;;
         esac
 
+   Note: If the folder ``/usr/syno/etc/rc.d`` doesnt exist, check if ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to Synology DSM 6.0beta, the first one did not exist anymore).
+
 #) On the workstation on which you try to use BIT make SSH keys for user ``backup``, send the public key to the NAS
 
    .. code:: bash
