@@ -205,6 +205,9 @@ This step might have to be repeated after a major update of the Synology DSM (i.
         esac
 
    Note: If the folder ``/usr/syno/etc/rc.d`` doesn't exist, check if ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to Synology DSM 6.0beta, the first one did not exist anymore).
+   Make sure the execution flag of the file is checked , else it will not get run at start!
+   To make it executable, run: ``chmod +x /usr/local/etc/rc.d/S99zzMountBind.sh``
+
 
 #) On the workstation on which you try to use BIT make SSH keys for user ``backup``, send the public key to the NAS
 
