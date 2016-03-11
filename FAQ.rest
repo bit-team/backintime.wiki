@@ -168,9 +168,9 @@ Mount /volume1/backups to /volume1/volume1/backups
 #) Give to user ``backup`` rights Read/Write to share ``backups`` and ``volume1`` and also permission for FTP
 #) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
 #) Enable SFTP (Control Panel / File Service / FTP / SFTP)
-#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
+#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service) (This seems not to be available/required anymore with DSM 6!)
 #) Log on as root by SSH
-#) Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd`` then navigate to the line that begins with ``backup``, press :kbd:`I` to enter ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
+#) Since DSM 6: Create a user ``backup`` and add it to the user group ``Administrators``. Without this, you will not be able to log in! DSM 5: Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd`` then navigate to the line that begins with ``backup``, press :kbd:`I` to enter ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
 This step might have to be repeated after a major update of the Synology DSM (i.e. when updating from DSM 5 to DSM 6)!
 #) Make a new directory ``/volume1/volume1/backups``
 
@@ -207,7 +207,6 @@ This step might have to be repeated after a major update of the Synology DSM (i.
    Note: If the folder ``/usr/syno/etc/rc.d`` doesn't exist, check if ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to Synology DSM 6.0beta, the first one did not exist anymore).
    Make sure the execution flag of the file is checked , else it will not get run at start!
    To make it executable, run: ``chmod +x /usr/local/etc/rc.d/S99zzMountBind.sh``
-
 
 #) On the workstation on which you try to use BIT make SSH keys for user ``backup``, send the public key to the NAS
 
