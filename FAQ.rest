@@ -53,8 +53,8 @@ You have three options to fix this:
   host- and username.
 
 - Upgrade to a more recent version of Back In Time (1.1.0 or above).
-  The *Auto Host/User/Profile ID* option is gone in there and also it comes with
-  an assistant to restore the config from old Snapshots on first start.
+  The *Auto Host/User/Profile ID* option is gone and it also comes with
+  an assistant to restore the config from an old Snapshot on first start.
 
 Schedule & Error Handling
 -------------------------
