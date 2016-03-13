@@ -43,6 +43,9 @@ You have three options to fix this:
   your old machine.
 
   .. image:: img/auto_host_user_profile.png
+     :height: 738px
+     :width: 522px
+     :scale: 50 %
      :alt: Auto Host/User/Profile ID option hidden under General > Advanced
 
 - Rename the Snapshot path
