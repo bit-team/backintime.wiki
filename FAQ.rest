@@ -3,6 +3,59 @@
 Frequently Asked Questions
 ==========================
 
+Restore
+-------
+
+After Restore I have duplicates with extension ".backup.20131121"
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+This is because *Backup files on restore* in Options was enabled. This is
+default setting to prevent overriding files on restore.
+
+If you don't need them any more you can delete those files. Open a terminal
+and run:
+
+.. code:: bash
+
+    find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}"
+
+Check if this correctly listed all those files you want to delete and than run:
+
+.. code:: bash
+
+    find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
+
+Back In Time doesn't find my old Snapshots on my new Computer
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Back In Time prior to version 1.1.0 had an option called
+*Auto Host/User/Profile ID* (hidden under *General* > *Advanced*) which will
+always use the current host- and username for the full snapshot path.
+While (re-)installing your Computer you probably chose a different host- or
+username than on your old machine. With *Auto Host/User/Profile ID* activated
+Back In Time now try to find your Snapshots under the new host- and username
+underneath the ``/path/to/backintime/`` path.
+
+The *Auto Host/User/Profile ID* option is gone in version 1.1.0 and above.
+It was totaly confusing and didn't add any good.
+
+You have three options to fix this:
+
+- Disable *Auto Host/User/Profile ID* and change *Host* and *User* to match
+  your old machine.
+
+  .. image:: img/auto_host_user_profile.png
+     :hight: 738px
+     :width: 522px
+     :scale: 50%
+     :alt: 'Auto Host/User/Profile ID' option hidden under 'General' > 'Advanced'
+
+- Rename the Snapshot path
+  ``/path/to/backintime/OLDHOSTNAME/OLDUSERNAME/profile_id`` to match your new
+  host- and username.
+
+- Upgrade to a more recent version of Back In Time (1.1.0 or above).
+  The *Auto Host/User/Profile ID* option is gone in there and also it comes with
+  an assistant to restore the config from old Snapshots on first start.
+
 Schedule & Error Handling
 -------------------------
 
@@ -216,7 +269,7 @@ This step might have to be repeated after a major update of the Synology DSM (i.
         ssh-add ~/.ssh/backup_id_rsa
         ssh-copy-id -i ~/.ssh/backup_id_rsa.pub backup@<synology-ip>
         ssh backup@<synology-ip>
-  
+
 #) You might get the following error:
 
    .. code:: bash
@@ -224,7 +277,7 @@ This step might have to be repeated after a major update of the Synology DSM (i.
         /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
         /usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
 
-#) If so, copy the public key manually to the NAS as root with 
+#) If so, copy the public key manually to the NAS as root with
 
    .. code:: bash
 
@@ -559,21 +612,3 @@ To get the correct size of each snapshot with respect on the hard-links you
 can run ``du -hd1 /media/<USER>/backintime/<HOST>/<USER>/1/``
 
 (``ncdu`` is a bit confusing with hard-links so I won't recommend using it)
-
-After Restore I have duplicates with extension ".backup.20131121"
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-This is because *Backup files on restore* in Options was enabled. This is
-default setting to prevent overriding files on restore.
-
-If you don't need them any more you can delete those files. Open a terminal
-and run:
-
-.. code:: bash
-
-    find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}"
-
-Check if this correctly listed all those files you want to delete and than run:
-
-.. code:: bash
-
-    find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
