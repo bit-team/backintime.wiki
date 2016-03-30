@@ -233,7 +233,9 @@ Mount /volume1/backups to /volume1/volume1/backups
 
 #) Mount ``/volume1/backups`` on ``/volume1/volume1/backups``
 
-        mount -o bind /volume1/backups /volume1/volume1/backups
+   .. code:: bash
+
+       mount -o bind /volume1/backups /volume1/volume1/backups
 
 #) To auto-mount it make a script ``/usr/syno/etc/rc.d/S99zzMountBind.sh``
 
