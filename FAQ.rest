@@ -217,8 +217,8 @@ Dieses Tutorial bitte Testen und eventuelle Fehler oder zusätzliche/bessere Sch
 
 .. code:: bash
 
-ssh-keygen -t rsa
-ssh-copy-id -i ~/.ssh/id_rsa.pub  <REMOTE_USER>@<HOST>
+    ssh-keygen -t rsa
+    ssh-copy-id -i ~/.ssh/id_rsa.pub  <REMOTE_USER>@<HOST>
 
 Um den Fehler mit der nicht unterstützten ``find PATH -type f -exec`` Funktion zu beheben brauch man ``Entware-ng``. QNAPs QTS ist zwar Linux basiert hat den Funktionsumfang diverser Pakete aber stark beschnitten, so auch die für Back In Time notwendigen.
 
