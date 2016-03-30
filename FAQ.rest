@@ -195,6 +195,69 @@ your system after a disaster/on a new machine.
 Hardware-specific
 -----------------
 
+How to use QNAP QTS with BIT over SSH
++++++++++++++++++++++++++++++++++++++
+
+Hallo Welt,
+
+um Back In Time per SSH mit einer QNAP zu verwenden muss man aktuell leider noch manuell Hand im Terminal anlegen.
+
+**WARNING**
+
+Auf keinen Fall den in der ``man`` beschriebenen Weg zum Wechsel der sh durchführen. Damit fritiert man sich unter QNAP das admin Konto und somit noch weit mehr. sh für einen anderen User zu ändern als den admin ist nicht sinvoll, da SSH nur mit dem default QNAP Admin funktioniert!
+
+Dieses Tutorial bitte Testen und eventuelle Fehler oder zusätzliche/bessere Schritte berichten!
+
+**HowTo**
+
+#) In den Back In Time Optionen muss man unter Einstellungen für Experten den SSH Präfix: ``PATH=/opt/bin:/opt/sbin:\$PATH`` aktivieren.
+#) Als Benutzer muss man den ``Default QNAP admin`` nehmen, weil nur der SSH nutzen kann.
+#) Als Pfad nimmt man bspw. ``/share/Public/``
+#) Den Private Key für das Keyless Login erzeugt man unter dem ``Lokalen User`` mit dem Backup In Time nutzt und kopiert ihn dann auf das Backup NAS.
+
+.. code:: bash
+
+ssh-keygen -t rsa
+ssh-copy-id -i ~/.ssh/id_rsa.pub  <REMOTE_USER>@<HOST>
+
+Um den Fehler mit der nicht unterstützten ``find PATH -type f -exec`` Funktion zu beheben brauch man ``Entware-ng``. QNAPs QTS ist zwar Linux basiert hat den Funktionsumfang diverser Pakete aber stark beschnitten, so auch die für Back In Time notwendigen.
+
+Installation: https://github.com/Entware-ng/Entware-ng/wiki/Install-on-QNAP-NAS
+
+Da es noch kein Webinterface für Entware-ng gibt muss man per SSH aufs NAS und noch nach konfigurieren.
+
+Ein paar Pakete werden bei der Installation schon mit installiert bspw. die findutils.
+
+Per
+
+.. code:: bash
+
+   SSH <REMOTE_USER>@<HOST>
+
+schaltet man sich nun auf das NAS und aktualisiert die Datenbank und Pakete von Entware-ng mit
+
+.. code:: bash
+
+   opkg update
+   opkg upgrade
+
+Des Weiteren installiert man noch die aktuellen Pakete von ``bash``, ``coreutils`` und ``rsync`` per
+
+.. code:: bash
+
+   opkg install <Paketname>
+
+Nun sollte die Fehlermeldung verschwunden sein und das Backup Fenster von Back In Time erscheinen und man kann mit Back In Time seine Snapshots machen.
+
+Back In Time ändert auch die Rechte im Backup Pfad. Der Ersteller des Backups hat Leserechte, andere User keine.
+
+Dieses Vorgehen kann sich in neueren Versionen von Back In Time oder QNAPs QTS ändern.
+
+Enjoy Back In Time with QNAP.
+
+Gruß
+
+
 How to use Synology DSM 5 with BIT over SSH
 +++++++++++++++++++++++++++++++++++++++++++
 
