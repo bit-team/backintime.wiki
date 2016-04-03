@@ -198,64 +198,64 @@ Hardware-specific
 How to use QNAP QTS with BIT over SSH
 +++++++++++++++++++++++++++++++++++++
 
-Hallo Welt,
+Hello World,
 
-um Back In Time per SSH mit einer QNAP zu verwenden muss man aktuell leider noch manuell Hand im Terminal anlegen.
+to use Back In Time per SSH with QNAP still by hand on the terminal.
 
 **WARNING**
 
-Auf keinen Fall den in der ``man`` beschriebenen Weg zum Wechsel der sh durchführen. Damit fritiert man sich unter QNAP das admin Konto und somit noch weit mehr. sh für einen anderen User zu ändern als den admin ist nicht sinvoll, da SSH nur mit dem default QNAP Admin funktioniert!
+DON'T use the way to change sh from the ``man``. This damage the QNAP admin Account and more. Change sh for another user is not sensible, but SSH working only with the QNAP Admin!
 
-Dieses Tutorial bitte Testen und eventuelle Fehler oder zusätzliche/bessere Schritte berichten!
+Please test this Tutorial and report Bugs or better/extension ways!
 
 **HowTo**
 
-#) In den Back In Time Optionen muss man unter Einstellungen für Experten den SSH Präfix: ``PATH=/opt/bin:/opt/sbin:\$PATH`` aktivieren.
-#) Als Benutzer muss man den ``Default QNAP admin`` nehmen, weil nur der SSH nutzen kann.
-#) Als Pfad nimmt man bspw. ``/share/Public/``
-#) Den Private Key für das Keyless Login erzeugt man unter dem ``Lokalen User`` mit dem Backup In Time nutzt und kopiert ihn dann auf das Backup NAS.
+#) Activate the SSH Präfix : ``PATH=/opt/bin:/opt/sbin:\$PATH`` in the Expert Options of Back in Time.
+#) Use the ``Default QNAP admin`` as a User, only this User work with SSH.
+#) Path is for example ``/share/Public/``
+#) Create the Private Key for the Keyless Login under the ``Local User`` with them use Back in Time and copy this Key to Backup NAS.
 
 .. code:: bash
 
     ssh-keygen -t rsa
     ssh-copy-id -i ~/.ssh/id_rsa.pub  <REMOTE_USER>@<HOST>
 
-Um den Fehler mit der nicht unterstützten ``find PATH -type f -exec`` Funktion zu beheben brauch man ``Entware-ng``. QNAPs QTS ist zwar Linux basiert hat den Funktionsumfang diverser Pakete aber stark beschnitten, so auch die für Back In Time notwendigen.
+The Solution for the Bug Message with the not supported ``find PATH -type f -exec`` Function is ``Entware-ng``. QNAPs QTS based of Linux but strong restrict the Function of various Packages, so also the necessary ones for Back In Time.
 
 Installation: https://github.com/Entware-ng/Entware-ng/wiki/Install-on-QNAP-NAS
 
-Da es noch kein Webinterface für Entware-ng gibt muss man per SSH aufs NAS und noch nach konfigurieren.
+Because it still not gives a web interface for ``Entware-ng``, must configure by SSH on the NAS.
 
-Ein paar Pakete werden bei der Installation schon mit installiert bspw. die findutils.
+Some Packages will be installed by default for example findutils.
 
-Per
+By
 
 .. code:: bash
 
    SSH <REMOTE_USER>@<HOST>
 
-schaltet man sich nun auf das NAS und aktualisiert die Datenbank und Pakete von Entware-ng mit
+login on the NAS and updated the Database and Packages of ``Entware-ng`` with
 
 .. code:: bash
-
+Gruß
    opkg update
    opkg upgrade
 
-Des Weiteren installiert man noch die aktuellen Pakete von ``bash``, ``coreutils`` und ``rsync`` per
+In addition install the current Packages of ``bash``, ``coreutils`` und ``rsync`` by
 
 .. code:: bash
 
    opkg install <Paketname>
 
-Nun sollte die Fehlermeldung verschwunden sein und das Backup Fenster von Back In Time erscheinen und man kann mit Back In Time seine Snapshots machen.
+Now the error message should have disappeared and the backup window of Back In Time appear and can make with Back In Time his Snapshots.
 
-Back In Time ändert auch die Rechte im Backup Pfad. Der Ersteller des Backups hat Leserechte, andere User keine.
+Back In Time change the Permissions on the Backup Path. The Creater of the Backup have Read Permission, other Users have nothing.
 
-Dieses Vorgehen kann sich in neueren Versionen von Back In Time oder QNAPs QTS ändern.
+This Way can Change in newer Versions of Back In Time or QNAPs QTS!
 
 Enjoy Back In Time with QNAP.
 
-Gruß
+Greetings
 
 
 How to use Synology DSM 5 with BIT over SSH
