@@ -62,7 +62,7 @@ Schedule
 How does the 'Repeatedly (anacron)' schedule work?
 ++++++++++++++++++++++++++++++++++++++++++++++++++
 
-In fact BackInTime doesn't use anacron anymore. It was to inflexible. But that
+In fact *BackInTime* doesn't use anacron anymore. It was to inflexible. But that
 schedule mimics anacron.
 
 BIT will create a crontab entry which will start ``backintime --backup-job``
@@ -89,7 +89,7 @@ Depends on which schedule you choose:
   your computer is back on it will start the job if the given time is gone till
   last snapshot.
 
-- with ``When drive get connected (udev)`` BackInTime will start a snapshot as
+- with ``When drive get connected (udev)`` *BackInTime* will start a snapshot as
   soon as you connect your drive ;-)
 
 - old fashion schedules like ``Every Day`` will use cron. This will only start a
@@ -99,13 +99,13 @@ Depends on which schedule you choose:
 If I edit my crontab and add additional entries, will that be a problem for BIT as long as I don't touch its entries? What does it look for in the crontab to find its own entries?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-You can add your own crontab entries as you like. BackInTime will not touch them.
+You can add your own crontab entries as you like. *BackInTime* will not touch them.
 It will identify it's own entries by the comment line ``#Back In Time system
 entry, this will be edited by the gui:`` and the following command. You should
 not remove/change that line. If there are no automatic schedules defined
 BackInTime will add an extra comment line ``#Please don't delete these two
 lines, or all custom backintime entries are going to be deleted next time you
-call the gui options!`` which will prevent backintime to remove user defined
+call the gui options!`` which will prevent *BackInTime* to remove user defined
 schedules.
 
 Error Handling
@@ -132,7 +132,7 @@ What happens if there is not enough disk space for the current backup?
 BackInTime will try to create a new snapshot but rsync will fail when there is
 not enough space. Depending on ``Continue on errors`` setting the failed
 snapshot will be kept and marked ``With Errors`` or it will be removed.
-By default BackInTime will finally remove the oldest snapshots until there is
+By default *BackInTime* will finally remove the oldest snapshots until there is
 more than 1 GiB free space again.
 
 user-callback and other PlugIns
@@ -174,7 +174,7 @@ your system after a disaster/on a new machine.
 #) connect your external drive with the snapshots
 
 #) Start BackInTime. It will ask you if you want to restore your
-   config. Sure you want! BackInTime should find your snapshots
+   config. Sure you want! *BackInTime* should find your snapshots
    automatically. Just select the one from which you want to
    restore the config and click Ok.
 
@@ -243,27 +243,37 @@ to use Back In Time per SSH with QNAP still by hand on the terminal.
 
 **WARNING**
 
-DON'T use the way to change sh from the ``man``. This damage the QNAP admin Account and more. Change sh for another user is not sensible, but SSH working only with the QNAP Admin!
+DON'T use the way to change sh from the ``man``. This damage the QNAP admin
+Account and more. Change sh for another user is not sensible, but SSH working
+only with the QNAP Admin!
 
 Please test this Tutorial and report Bugs or better/extension ways!
 
 **HowTo**
 
-#) Activate the SSH Präfix : ``PATH=/opt/bin:/opt/sbin:\$PATH`` in the Expert Options of Back in Time.
+#) Activate the SSH Präfix : ``PATH=/opt/bin:/opt/sbin:\$PATH`` in the Expert
+   Options of Back in Time.
+
 #) Use the ``Default QNAP admin`` as a User, only this User work with SSH.
+
 #) Path is for example ``/share/Public/``
-#) Create the Private Key for the Keyless Login under the ``Local User`` with them use Back in Time and copy this Key to Backup NAS.
+
+#) Create the Private Key for the Keyless Login under the ``Local User`` with
+   them use Back in Time and copy this Key to Backup NAS.
 
 .. code:: bash
 
     ssh-keygen -t rsa
     ssh-copy-id -i ~/.ssh/id_rsa.pub  <REMOTE_USER>@<HOST>
 
-The Solution for the Bug Message with the not supported ``find PATH -type f -exec`` Function is ``Entware-ng``. QNAPs QTS based of Linux but strong restrict the Function of various Packages, so also the necessary ones for Back In Time.
+The Solution for the Bug Message with the not supported ``find PATH -type f
+-exec`` Function is ``Entware-ng``. QNAPs QTS based of Linux but strong restrict
+the Function of various Packages, so also the necessary ones for Back In Time.
 
 Installation: https://github.com/Entware-ng/Entware-ng/wiki/Install-on-QNAP-NAS
 
-Because it still not gives a web interface for ``Entware-ng``, must configure by SSH on the NAS.
+Because it still not gives a web interface for ``Entware-ng``, must configure by
+SSH on the NAS.
 
 Some Packages will be installed by default for example findutils.
 
@@ -286,9 +296,11 @@ In addition install the current Packages of ``bash``, ``coreutils`` und ``rsync`
 
    opkg install <Paketname>
 
-Now the error message should have disappeared and the backup window of Back In Time appear and can make with Back In Time his Snapshots.
+Now the error message should have disappeared and the backup window of Back In
+Time appear and can make with Back In Time his Snapshots.
 
-Back In Time change the Permissions on the Backup Path. The Creater of the Backup have Read Permission, other Users have nothing.
+Back In Time change the Permissions on the Backup Path. The Creater of the
+Backup have Read Permission, other Users have nothing.
 
 This Way can Change in newer Versions of Back In Time or QNAPs QTS!
 
@@ -316,17 +328,36 @@ Mount /volume1/backups to /volume1/volume1/backups
 **HowTo**
 
 #) Make a new volume named ``volume1`` (should already exist, else create it)
+
 #) Enable User Home Service (Control Panel / User)
+
 #) Make a new share named ``backups`` on ``volume1``
+
 #) Make a new share named ``volume1`` on ``volume1`` (It must be the same name)
+
 #) Make a new user named ``backup``
-#) Give to user ``backup`` rights Read/Write to share ``backups`` and ``volume1`` and also permission for FTP
+
+#) Give to user ``backup`` rights Read/Write to share ``backups`` and
+   ``volume1`` and also permission for FTP
+
 #) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
+
 #) Enable SFTP (Control Panel / File Service / FTP / SFTP)
-#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service) (This seems not to be available/required anymore with DSM 6!)
+
+#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
+   (This seems not to be available/required anymore with DSM 6!)
+
 #) Log on as root by SSH
-#) Since DSM 6: Create a user ``backup`` and add it to the user group ``Administrators``. Without this, you will not be able to log in! DSM 5: Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd`` then navigate to the line that begins with ``backup``, press :kbd:`I` to enter ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
-   This step might have to be repeated after a major update of the Synology DSM (i.e. when updating from DSM 5 to DSM 6)!
+
+#) Since DSM 6: Create a user ``backup`` and add it to the user group
+   ``Administrators``. Without this, you will not be able to log in! DSM 5:
+   Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd``
+   then navigate to the line that begins with ``backup``, press :kbd:`I` to enter
+   ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save
+   and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
+   This step might have to be repeated after a major update of the Synology DSM
+   (i.e. when updating from DSM 5 to DSM 6)!
+
 #) Make a new directory ``/volume1/volume1/backups``
 
    .. code:: bash
@@ -361,11 +392,14 @@ Mount /volume1/backups to /volume1/volume1/backups
                *) ;;
         esac
 
-   Note: If the folder ``/usr/syno/etc/rc.d`` doesn't exist, check if ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to Synology DSM 6.0beta, the first one did not exist anymore).
-   Make sure the execution flag of the file is checked , else it will not get run at start!
-   To make it executable, run: ``chmod +x /usr/local/etc/rc.d/S99zzMountBind.sh``
+   Note: If the folder ``/usr/syno/etc/rc.d`` doesn't exist, check if
+   ``/usr/local/etc/rc.d/`` exists. If so, put it there. (After I updated to
+   Synology DSM 6.0beta, the first one did not exist anymore). Make sure the
+   execution flag of the file is checked , else it will not get run at start! To
+   make it executable, run: ``chmod +x /usr/local/etc/rc.d/S99zzMountBind.sh``
 
-#) On the workstation on which you try to use BIT make SSH keys for user ``backup``, send the public key to the NAS
+#) On the workstation on which you try to use BIT make SSH keys for user
+   ``backup``, send the public key to the NAS
 
    .. code:: bash
 
@@ -392,13 +426,17 @@ Mount /volume1/backups to /volume1/volume1/backups
 
 #) And proceed with the next step
 
-#) If you are still prompted for your password when running ``ssh backup@<synology-ip>``, check the permissions of the file ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be ``-rw-------``.  If this is not the case, run the command
+#) If you are still prompted for your password when running ``ssh
+   backup@<synology-ip>``, check the permissions of the file
+   ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be
+   ``-rw-------``.  If this is not the case, run the command
 
    .. code:: bash
 
         ssh backup@<synology-ip> chmod 600 /var/services/homes/backup/.ssh/authorized_keys
 
-#) Now you can use BackInTime to perform your backup to your NAS with the user ``backup``.
+#) Now you can use *BackInTime* to perform your backup to your NAS with the user
+   ``backup``.
 
 .. _Decembry Quentin: https://launchpad.net/~quentin-decembry
 __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
@@ -406,18 +444,20 @@ __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
 
 **Using a non-standard port with a Synology NAS**
 
-If you want to use the Synology NAS with non-standard SSH/SFTP port (standard is 22), you have to change the Port on total 3 places:
+If you want to use the Synology NAS with non-standard SSH/SFTP port
+(standard is 22), you have to change the Port on total 3 places:
 
 #) Control Panel > Terminal: Port = <PORT_NUMBER>
 
 #) Control Panel > FTP > SFTP: Port = <PORT_NUMBER>
 
-#) Backup & Replication > Backup Services > Network Backup Destination: SSH encryption port = <PORT_NUMBER>
+#) Backup & Replication > Backup Services > Network Backup Destination: SSH
+   encryption port = <PORT_NUMBER>
 
 
 
-Only if all 3 of them are set to the same port, BackinTime is able to establish the connection.
-As a test, one can run the command
+Only if all 3 of them are set to the same port, *BackInTime* is able to
+establish the connection. As a test, one can run the command
 
 .. code:: bash
 
@@ -520,7 +560,7 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
       ... (lot more lines with options)
 
    But if your output looks like below you are still using the BusyBox and
-   will not be able to run backups with BackInTime over ssh:
+   will not be able to run backups with *BackInTime* over ssh:
 
    .. code::
 
@@ -722,13 +762,13 @@ can run ``du -hd1 /media/<USER>/backintime/<HOST>/<USER>/1/``
 Which additional features on top of a GUI does BIT provide over a self-configured rsync backup? I saw that it saves the names for uids and gids, so I assume it can restore correctly even if the ids change. Great! :-) Are there additional benefits?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Actually it's the other way around ;) BackInTime stores the user and group name
+Actually it's the other way around ;) *BackInTime* stores the user and group name
 which will make it possible to restore permissions correctly even if UID/GID
 changed. Additional it will store the current User -> UID and Group -> GID map
 so if the User/Group doesn't exist on the system during restore it will restore
 to the old UID/GID.
 
-Hard to say which additional features BackInTime provides. You can script all of
+Hard to say which additional features *BackInTime* provides. You can script all of
 them in your own rsync script, too. But to name some features:
 
 - Inhibit suspend/hibernate during take snapshot
