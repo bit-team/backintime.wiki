@@ -103,7 +103,7 @@ You can add your own crontab entries as you like. *BackInTime* will not touch th
 It will identify it's own entries by the comment line ``#Back In Time system
 entry, this will be edited by the gui:`` and the following command. You should
 not remove/change that line. If there are no automatic schedules defined
-BackInTime will add an extra comment line ``#Please don't delete these two
+*BackInTime* will add an extra comment line ``#Please don't delete these two
 lines, or all custom backintime entries are going to be deleted next time you
 call the gui options!`` which will prevent *BackInTime* to remove user defined
 schedules.
@@ -114,7 +114,7 @@ Error Handling
 What happens if I hibernate the computer while a backup is running?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-BackInTime will inhibit automatic suspend/hibernate while a snapshot/restore is
+*BackInTime* will inhibit automatic suspend/hibernate while a snapshot/restore is
 running. If you manually force hibernate this will freeze the current process.
 It will continue as soon as you wake up the system again.
 
@@ -129,7 +129,7 @@ it first and start a new one.
 What happens if there is not enough disk space for the current backup?
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-BackInTime will try to create a new snapshot but rsync will fail when there is
+*BackInTime* will try to create a new snapshot but rsync will fail when there is
 not enough space. Depending on ``Continue on errors`` setting the failed
 snapshot will be kept and marked ``With Errors`` or it will be removed.
 By default *BackInTime* will finally remove the oldest snapshots until there is
@@ -317,7 +317,7 @@ BackInTime`__. This wiki seems to be down. So I'll add the content in here.
 
 **Issue**
 
-BackInTime cannot use Synology DSM 5 directly because the SSH connection to the NAS
+*BackInTime* cannot use Synology DSM 5 directly because the SSH connection to the NAS
 refers to a different root file system than SFTP does. With SSH you access the
 real root, with SFTP you access a fake root (/volume1)
 
