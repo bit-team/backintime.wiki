@@ -56,8 +56,8 @@ You have three options to fix this:
   The *Auto Host/User/Profile ID* option is gone and it also comes with
   an assistant to restore the config from an old Snapshot on first start.
 
-Schedule & Error Handling
--------------------------
+Schedule
+--------
 
 How does the 'Repeatedly (anacron)' schedule work?
 ++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -85,16 +85,55 @@ Will a scheduled snapshot run as soon as the computer is back on?
 
 Depends on which schedule you choose:
 
-- the schedule *Repeatedly (anacron)*' will use an anacron-like code. So if
+- the schedule ``Repeatedly (anacron)`` will use an anacron-like code. So if
   your computer is back on it will start the job if the given time is gone till
   last snapshot.
 
-- with *When drive get connected (udev)* BackInTime will start a snapshot as
+- with ``When drive get connected (udev)`` BackInTime will start a snapshot as
   soon as you connect your drive ;-)
 
-- old fashion schedules like *Every Day* will use cron. This will only start a
+- old fashion schedules like ``Every Day`` will use cron. This will only start a
   new snapshot at the given time. If your computer is off, no snapshot will be
   created.
+
+If I edit my crontab and add additional entries, will that be a problem for BIT as long as I don't touch its entries? What does it look for in the crontab to find its own entries?
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+You can add your own crontab entries as you like. BackInTime will not touch them.
+It will identify it's own entries by the comment line ``#Back In Time system
+entry, this will be edited by the gui:`` and the following command. You should
+not remove/change that line. If there are no automatic schedules defined
+BackInTime will add an extra comment line ``#Please don't delete these two
+lines, or all custom backintime entries are going to be deleted next time you
+call the gui options!`` which will prevent backintime to remove user defined
+schedules.
+
+Error Handling
+--------------
+
+What happens if I hibernate the computer while a backup is running?
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+BackInTime will inhibit automatic suspend/hibernate while a snapshot/restore is
+running. If you manually force hibernate this will freeze the current process.
+It will continue as soon as you wake up the system again.
+
+What happens if I power down the computer while a backup is running, or if a power outage happens?
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+This will kill the current process. The new snapshot will stay in ``new_snapshot``
+folder. Depending on which state the process was while killing the next
+scheduled snapshot can continue the leftover ``new_snapshot`` or it will remove
+it first and start a new one.
+
+What happens if there is not enough disk space for the current backup?
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+BackInTime will try to create a new snapshot but rsync will fail when there is
+not enough space. Depending on ``Continue on errors`` setting the failed
+snapshot will be kept and marked ``With Errors`` or it will be removed.
+By default BackInTime will finally remove the oldest snapshots until there is
+more than 1 GiB free space again.
 
 user-callback and other PlugIns
 -------------------------------
@@ -679,3 +718,27 @@ To get the correct size of each snapshot with respect on the hard-links you
 can run ``du -hd1 /media/<USER>/backintime/<HOST>/<USER>/1/``
 
 (``ncdu`` is a bit confusing with hard-links so I won't recommend using it)
+
+Which additional features on top of a GUI does BIT provide over a self-configured rsync backup? I saw that it saves the names for uids and gids, so I assume it can restore correctly even if the ids change. Great! :-) Are there additional benefits?
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Actually it's the other way around ;) BackInTime stores the user and group name
+which will make it possible to restore permissions correctly even if UID/GID
+changed. Additional it will store the current User -> UID and Group -> GID map
+so if the User/Group doesn't exist on the system during restore it will restore
+to the old UID/GID.
+
+Hard to say which additional features BackInTime provides. You can script all of
+them in your own rsync script, too. But to name some features:
+
+- Inhibit suspend/hibernate during take snapshot
+- Shutdown system after finish
+- Auto- and Smart-Remove
+- Plugin- and user-callback support
+
+What is the effect of "Modify for Full System Backup"? From the dialog that follows when clicking this button, I had assumed that some kind of file system dump including boot records would happen, but the backup looks just like any normal rsync backup?
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+This is still work in progress. At the moment this only changes some default
+settings. In future it should support backing up boot sectors and
+partitioning, too.
