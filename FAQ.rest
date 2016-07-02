@@ -435,6 +435,34 @@ Mount /volume1/backups to /volume1/volume1/backups
 .. _Decembry Quentin: https://launchpad.net/~quentin-decembry
 __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
 
+How to use Synology DSM 6 with BIT over SSH
++++++++++++++++++++++++++++++++++++++++++++
+
+**HowTo**
+
+#) Enable User Home Service (Control Panel / User)
+
+#) Make a new user named ``backup``
+
+#) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
+
+#) Enable SFTP (Control Panel / File Service / FTP / SFTP)
+
+#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
+   (This seems not to be available/required anymore with DSM 6!) (Tests needed
+
+#) Since DSM 6: Create a user ``backup`` and add it to the user group
+   ``Administrators``. Without this, you will not be able to log in! DSM 5:
+   Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd``
+   then navigate to the line that begins with ``backup``, press :kbd:`I` to enter
+   ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save
+   and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
+   This step might have to be repeated after a major update of the Synology DSM
+   (i.e. when updating from DSM 5 to DSM 6)!
+
+#) On DSM 6 you can edit the user-root-dir for sFTP:
+Control Panel -> File Services -> FTP -> General -> Advanced Settings -> Security Settings -> Change user root directories -> Select User
+Now select the user "backup" and Change root directory to "User home"
 
 **Using a non-standard port with a Synology NAS**
 
