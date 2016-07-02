@@ -440,29 +440,61 @@ How to use Synology DSM 6 with BIT over SSH
 
 **HowTo**
 
-#) Enable User Home Service (Control Panel / User)
+#) Enable User Home Service (Control Panel / User). There is no need to create a volumne since everything is stored in the home directory.
 
-#) Make a new user named ``backup``
+#) Make a new user named ``backup`` (or use your existing account). Add this user to the user group
+   ``Administrators``. Without this, you will not be able to log in! 
 
 #) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
 
 #) Enable SFTP (Control Panel / File Service / FTP / SFTP)
 
 #) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
-   (This seems not to be available/required anymore with DSM 6!) (Tests needed
-
-#) Since DSM 6: Create a user ``backup`` and add it to the user group
-   ``Administrators``. Without this, you will not be able to log in! DSM 5:
-   Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd``
-   then navigate to the line that begins with ``backup``, press :kbd:`I` to enter
-   ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save
-   and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
-   This step might have to be repeated after a major update of the Synology DSM
-   (i.e. when updating from DSM 5 to DSM 6)!
+   (This seems not to be available/required anymore with DSM 6!) (Tests needed!)
 
 #) On DSM 6 you can edit the user-root-dir for sFTP:
-Control Panel -> File Services -> FTP -> General -> Advanced Settings -> Security Settings -> Change user root directories -> Select User
-Now select the user "backup" and Change root directory to "User home"
+   Control Panel -> File Services -> FTP -> General -> Advanced Settings -> Security Settings -> Change user root directories -> Select User
+   Now select the user ``backup`` and Change root directory to ``User home``
+
+#) On the workstation on which you try to use BIT make SSH keys for user
+   ``backup``, send the public key to the NAS
+
+   .. code:: bash
+
+        ssh-keygen -t rsa -f ~/.ssh/backup_id_rsa
+        ssh-add ~/.ssh/backup_id_rsa
+        ssh-copy-id -i ~/.ssh/backup_id_rsa.pub backup@<synology-ip>
+        ssh backup@<synology-ip>
+
+#) You might get the following error:
+
+   .. code:: bash
+
+        /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+        /usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
+
+#) If so, copy the public key manually to the NAS as root with
+
+   .. code:: bash
+
+        scp ~/.ssh/id_rsa.pub backup@<synology-ip>:/var/services/homes/backup/
+        ssh backup@<synology-ip> cat /var/services/homes/backup/id_rsa.pub >> /var/services/homes/backup/.ssh/authorized_keys
+        # you'll still be asked for your password on these both commands
+        # after this you should be able to login password-less
+
+#) And proceed with the next step
+
+#) If you are still prompted for your password when running ``ssh
+   backup@<synology-ip>``, check the permissions of the file
+   ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be
+   ``-rw-------``.  If this is not the case, run the command
+
+   .. code:: bash
+
+        ssh backup@<synology-ip> chmod 600 /var/services/homes/backup/.ssh/authorized_keys
+
+#) Now you can use *BackInTime* to perform your backup to your NAS with the user
+   ``backup``.
 
 **Using a non-standard port with a Synology NAS**
 
