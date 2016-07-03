@@ -440,7 +440,7 @@ How to use Synology DSM 6 with BIT over SSH
 
 **HowTo**
 
-#) Enable User Home Service (Control Panel / User). There is no need to create a volumne since everything is stored in the home directory.
+#) Enable User Home Service (Control Panel / User). There is no need to create a volume since everything is stored in the home directory.
 
 #) Make a new user named ``backup`` (or use your existing account). Add this user to the user group
    ``Administrators``. Without this, you will not be able to log in! 
@@ -492,6 +492,8 @@ How to use Synology DSM 6 with BIT over SSH
    .. code:: bash
 
         ssh backup@<synology-ip> chmod 600 /var/services/homes/backup/.ssh/authorized_keys
+
+#) In *BackInTime* settings dialog set leave the *Path* field empty
 
 #) Now you can use *BackInTime* to perform your backup to your NAS with the user
    ``backup``.
