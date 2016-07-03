@@ -493,7 +493,7 @@ How to use Synology DSM 6 with BIT over SSH
 
         ssh backup@<synology-ip> chmod 600 /var/services/homes/backup/.ssh/authorized_keys
 
-#) In *BackInTime* settings dialog set leave the *Path* field empty
+#) In *BackInTime* settings dialog leave the *Path* field empty
 
 #) Now you can use *BackInTime* to perform your backup to your NAS with the user
    ``backup``.
