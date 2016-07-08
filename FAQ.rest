@@ -838,3 +838,30 @@ What is the effect of "Modify for Full System Backup"? From the dialog that foll
 This is still work in progress. At the moment this only changes some default
 settings. In future it should support backing up boot sectors and
 partitioning, too.
+
+How to move snapshots to a new hard-drive?
+++++++++++++++++++++++++++++++++++++++++++
+
+There are three different solutions:
+
+#) clone the drive with ``dd`` and enlarge the partition on the new drive to use all space. This will *destroy all data* on the destination drive!
+
+   .. code:: bash
+
+      sudo dd if=/dev/sdbX of=/dev/sdcX bs=4M
+
+   where ``/dev/sdbX`` is the partition on the source drive and ``/dev/sdcX`` is the destination drive
+
+#) copy all files using ``rsync -H``
+
+   .. code:: bash
+
+      rsync -avhH --info=progress2 /SOURCE /DESTINATION
+
+#) copy all files using ``tar``
+
+   .. code:: bash
+
+      cd /DESTINATION; tar cf - /SOURCE/* | tar xf -
+
+
