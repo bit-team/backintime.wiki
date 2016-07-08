@@ -844,7 +844,7 @@ How to move snapshots to a new hard-drive?
 
 There are three different solutions:
 
-#) clone the drive with ``dd`` and enlarge the partition on the new drive to use all space. This will *destroy all data* on the destination drive!
+#) clone the drive with ``dd`` and enlarge the partition on the new drive to use all space. This will **destroy all data** on the destination drive!
 
    .. code:: bash
 
