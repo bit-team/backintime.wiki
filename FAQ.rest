@@ -852,6 +852,10 @@ There are three different solutions:
 
    where ``/dev/sdbX`` is the partition on the source drive and ``/dev/sdcX`` is the destination drive
 
+   Finally use ``gparted`` to resize the partition. Take a look at the `Ubuntu Wiki`__ for more infos on that.
+
+   __ https://help.ubuntu.com/community/HowtoPartition/ResizingPartition
+
 #) copy all files using ``rsync -H``
 
    .. code:: bash
