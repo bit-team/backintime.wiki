@@ -2,7 +2,8 @@ Welcome to the ``Back in Time`` wiki!
 
 I'm currently working on a `new Documentation`__ for ``Back in Time``. `Help`__ is very welcome!
 
-``Back in Time`` also has a :doc:`/FAQ` Wiki
+``Back in Time`` also has a `Frequent Asked Questions`__ Wiki
 
 __ http://backintime.rtfd.org/
 __ https://github.com/bit-team/doc
+__ https://github.com/bit-team/backintime/wiki/FAQ
