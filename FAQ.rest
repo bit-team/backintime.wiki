@@ -24,8 +24,6 @@ Check if this correctly listed all those files you want to delete and than run:
 
     find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
 
---------------------------------------------------------------------------------
-
 Back In Time doesn't find my old Snapshots on my new Computer
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Back In Time prior to version 1.1.0 had an option called
@@ -58,8 +56,6 @@ You have three options to fix this:
   The *Auto Host/User/Profile ID* option is gone and it also comes with
   an assistant to restore the config from an old Snapshot on first start.
 
-################################################################################
-
 Schedule
 --------
 
@@ -84,8 +80,6 @@ the next quarter hour.
 ``backintime --backup`` will always create a new snapshot. No matter how many
 time elapsed since last successful snapshot.
 
---------------------------------------------------------------------------------
-
 Will a scheduled snapshot run as soon as the computer is back on?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -102,8 +96,6 @@ Depends on which schedule you choose:
   new snapshot at the given time. If your computer is off, no snapshot will be
   created.
 
---------------------------------------------------------------------------------
-
 If I edit my crontab and add additional entries, will that be a problem for BIT as long as I don't touch its entries? What does it look for in the crontab to find its own entries?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -116,8 +108,6 @@ lines, or all custom backintime entries are going to be deleted next time you
 call the gui options!`` which will prevent *BackInTime* to remove user defined
 schedules.
 
-################################################################################
-
 Error Handling
 --------------
 
@@ -128,8 +118,6 @@ What happens if I hibernate the computer while a backup is running?
 running. If you manually force hibernate this will freeze the current process.
 It will continue as soon as you wake up the system again.
 
---------------------------------------------------------------------------------
-
 What happens if I power down the computer while a backup is running, or if a power outage happens?
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -137,8 +125,6 @@ This will kill the current process. The new snapshot will stay in ``new_snapshot
 folder. Depending on which state the process was while killing the next
 scheduled snapshot can continue the leftover ``new_snapshot`` or it will remove
 it first and start a new one.
-
---------------------------------------------------------------------------------
 
 What happens if there is not enough disk space for the current backup?
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -148,8 +134,6 @@ not enough space. Depending on ``Continue on errors`` setting the failed
 snapshot will be kept and marked ``With Errors`` or it will be removed.
 By default *BackInTime* will finally remove the oldest snapshots until there is
 more than 1 GiB free space again.
-
-################################################################################
 
 user-callback and other PlugIns
 -------------------------------
@@ -169,8 +153,6 @@ It will run every time a new snapshot is taken. Make sure to include
 ``~/.apt-backup``.
 
 __ https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup
-
---------------------------------------------------------------------------------
 
 How to restore Debian/Ubuntu Package selection?
 +++++++++++++++++++++++++++++++++++++++++++++++
@@ -248,7 +230,6 @@ your system after a disaster/on a new machine.
       sudo apt-mark auto $(cat ~/.apt-backup/pkg_auto.list)
       sudo apt-mark manual $(cat ~/.apt-backup/pkg_manual.list)
 
-################################################################################
 
 Hardware-specific
 -----------------
@@ -321,8 +302,6 @@ backup has read permission, other users have no access.
 This way can change with newer versions of *BackInTime* or QNAPs QTS!
 
 __ https://github.com/Entware-ng/Entware-ng/wiki/Install-on-QNAP-NAS
-
---------------------------------------------------------------------------------
 
 How to use Synology DSM 5 with BIT over SSH
 +++++++++++++++++++++++++++++++++++++++++++
@@ -456,6 +435,68 @@ Mount /volume1/backups to /volume1/volume1/backups
 .. _Decembry Quentin: https://launchpad.net/~quentin-decembry
 __ http://wiki.qedinux.be/index.php?title=BackInTime_to_Synology_DSM_5
 
+How to use Synology DSM 6 with BIT over SSH
++++++++++++++++++++++++++++++++++++++++++++
+
+**HowTo**
+
+#) Enable User Home Service (Control Panel / User). There is no need to create a volume since everything is stored in the home directory.
+
+#) Make a new user named ``backup`` (or use your existing account). Add this user to the user group
+   ``Administrators``. Without this, you will not be able to log in! 
+
+#) Enable SSH (Control Panel / Terminal & SNMP / Terminal)
+
+#) Enable SFTP (Control Panel / File Service / FTP / SFTP)
+
+#) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
+   (This seems not to be available/required anymore with DSM 6!) (Tests needed!)
+
+#) On DSM 6 you can edit the user-root-dir for sFTP:
+   Control Panel -> File Services -> FTP -> General -> Advanced Settings -> Security Settings -> Change user root directories -> Select User
+   Now select the user ``backup`` and Change root directory to ``User home``
+
+#) On the workstation on which you try to use BIT make SSH keys for user
+   ``backup``, send the public key to the NAS
+
+   .. code:: bash
+
+        ssh-keygen -t rsa -f ~/.ssh/backup_id_rsa
+        ssh-add ~/.ssh/backup_id_rsa
+        ssh-copy-id -i ~/.ssh/backup_id_rsa.pub backup@<synology-ip>
+        ssh backup@<synology-ip>
+
+#) You might get the following error:
+
+   .. code:: bash
+
+        /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+        /usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
+
+#) If so, copy the public key manually to the NAS as root with
+
+   .. code:: bash
+
+        scp ~/.ssh/id_rsa.pub backup@<synology-ip>:/var/services/homes/backup/
+        ssh backup@<synology-ip> cat /var/services/homes/backup/id_rsa.pub >> /var/services/homes/backup/.ssh/authorized_keys
+        # you'll still be asked for your password on these both commands
+        # after this you should be able to login password-less
+
+#) And proceed with the next step
+
+#) If you are still prompted for your password when running ``ssh
+   backup@<synology-ip>``, check the permissions of the file
+   ``/var/services/homes/backup/.ssh/authorized_keys``.  It should be
+   ``-rw-------``.  If this is not the case, run the command
+
+   .. code:: bash
+
+        ssh backup@<synology-ip> chmod 600 /var/services/homes/backup/.ssh/authorized_keys
+
+#) In *BackInTime* settings dialog leave the *Path* field empty
+
+#) Now you can use *BackInTime* to perform your backup to your NAS with the user
+   ``backup``.
 
 **Using a non-standard port with a Synology NAS**
 
@@ -480,7 +521,6 @@ establish the connection. As a test, one can run the command
 
 in a terminal (on the client PC).
 
---------------------------------------------------------------------------------
 
 How to use WesterDigital MyBook World Edition with BIT over ssh?
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -557,7 +597,7 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
 
    .. code:: bash
 
-      ssh <REMOTE_USER>@<MBWE> cp --help
+      ssh <REMOTE_USER>@<MBWE> cp --help'
 
    The output should look like:
 
@@ -583,8 +623,6 @@ documentation about Optware on http://mybookworld.wikidot.com/optware.
        BusyBox v1.1.1 (2009.12.24-08:39+0000) multi-call binary
 
        Usage: cp [OPTION]... SOURCE DEST
-
-################################################################################
 
 Uncatagorized questions
 -----------------------
@@ -723,8 +761,6 @@ data for inode 2 and 3 can now get overriden.
 I hope this will shed a light on the "magic" behind BIT. If it's even more
 confusing don't hesitate to ask ;)
 
---------------------------------------------------------------------------------
-
 How to use checksum to find corrupt files periodically?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -758,8 +794,6 @@ For ``--checksum`` only at first Sunday per month add:
 
 Press :kbd:`CTRL` + :kbd:`O` to save and :kbd:`CTRL` + :kbd:`X` to exit (if you editor is `nano`. Maybe different depending on your default text editor).
 
---------------------------------------------------------------------------------
-
 How can I check if my snapshots are incremental (using hard-links)?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Please compare the inodes of a file that definitely didn't change between two
@@ -781,8 +815,6 @@ can run ``du -hd1 /media/<USER>/backintime/<HOST>/<USER>/1/``
 
 (``ncdu`` is a bit confusing with hard-links so I won't recommend using it)
 
---------------------------------------------------------------------------------
-
 Which additional features on top of a GUI does BIT provide over a self-configured rsync backup? I saw that it saves the names for uids and gids, so I assume it can restore correctly even if the ids change. Great! :-) Are there additional benefits?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -800,11 +832,40 @@ them in your own rsync script, too. But to name some features:
 - Auto- and Smart-Remove
 - Plugin- and user-callback support
 
---------------------------------------------------------------------------------
-
 What is the effect of "Modify for Full System Backup"? From the dialog that follows when clicking this button, I had assumed that some kind of file system dump including boot records would happen, but the backup looks just like any normal rsync backup?
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 This is still work in progress. At the moment this only changes some default
 settings. In future it should support backing up boot sectors and
 partitioning, too.
+
+How to move snapshots to a new hard-drive?
+++++++++++++++++++++++++++++++++++++++++++
+
+There are three different solutions:
+
+#) clone the drive with ``dd`` and enlarge the partition on the new drive to use all space. This will **destroy all data** on the destination drive!
+
+   .. code:: bash
+
+      sudo dd if=/dev/sdbX of=/dev/sdcX bs=4M
+
+   where ``/dev/sdbX`` is the partition on the source drive and ``/dev/sdcX`` is the destination drive
+
+   Finally use ``gparted`` to resize the partition. Take a look at the `Ubuntu Wiki`__ for more infos on that.
+
+   __ https://help.ubuntu.com/community/HowtoPartition/ResizingPartition
+
+#) copy all files using ``rsync -H``
+
+   .. code:: bash
+
+      rsync -avhH --info=progress2 /SOURCE /DESTINATION
+
+#) copy all files using ``tar``
+
+   .. code:: bash
+
+      cd /DESTINATION; tar cf - /SOURCE/* | tar xf -
+
+
