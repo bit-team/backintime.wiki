@@ -340,6 +340,11 @@ real root, with SFTP you access a fake root (/volume1)
 
 Mount /volume1/backups to /volume1/volume1/backups
 
+**Suggestion**
+
+DSM 5 isn't really up to date any more and might be a security risk. It is strongly advised to upgrade to DSM 6!
+Also the setup with DSM 6 is much easier!
+
 **HowTo**
 
 #) Make a new volume named ``volume1`` (should already exist, else create it)
@@ -364,14 +369,12 @@ Mount /volume1/backups to /volume1/volume1/backups
 
 #) Log on as root by SSH
 
-#) Since DSM 6: Create a user ``backup`` and add it to the user group
-   ``Administrators``. Without this, you will not be able to log in! DSM 5:
-   Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd``
+#) Modify the shell of user ``backup``. Set it to ``/bin/sh`` (``vi /etc/passwd``
    then navigate to the line that begins with ``backup``, press :kbd:`I` to enter
    ``Insert Mode``, replace ``/sbin/nologin`` with ``/bin/sh``, then finally save
    and exit by pressing :kbd:`ESC` and type ``:wq`` followed by :kbd:`Enter`)
-   This step might have to be repeated after a major update of the Synology DSM
-   (i.e. when updating from DSM 5 to DSM 6)!
+   This step might have to be repeated after a major update of the Synology DSM!
+   Note: This is quite a dirty hack! It is suggested to upgrade to DSM 6 which doesn't need this any more!
 
 #) Make a new directory ``/volume1/volume1/backups``
 
