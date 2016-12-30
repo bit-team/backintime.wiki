@@ -252,13 +252,15 @@ your system after a disaster/on a new machine.
 
 Hardware-specific Setup
 -----------------------
+
 How to use BIT with a specific hardware (External Harddisk, Network Attached Storage, ...)?
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 There is a separate page explaining the specific setups: https://github.com/bit-team/backintime/wiki/Hardware-Specific-Setups
 
 ################################################################################
 
-Uncatagorized questions
+Uncategorised questions
 -----------------------
 
 How does snapshots with hard-links work?
