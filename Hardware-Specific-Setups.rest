@@ -111,6 +111,8 @@ Also the setup with DSM 6 is much easier!
 
 #) Enable SFTP (Control Panel / File Service / FTP / SFTP)
 
+#) Enable rsync service (Control Panel / File Service / rsync)
+
 #) Since DSM 5.1: Enable Backup Service (Backup & Replication / Backup Service)
    (This seems not to be available/required anymore with DSM 6!)
 
