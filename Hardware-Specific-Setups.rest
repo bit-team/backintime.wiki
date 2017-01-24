@@ -213,7 +213,7 @@ How to use Synology DSM 6 with BIT over SSH
 
 **HowTo**
 
-#) Enable User Home Service (Control Panel / User). There is no need to create a volume since everything is stored in the home directory.
+#) Enable User Home Service (Control Panel / User / Advanced). There is no need to create a volume since everything is stored in the home directory.
 
 #) Make a new user named ``backup`` (or use your existing account). Add this user to the user group
    ``Administrators``. Without this, you will not be able to log in! 
