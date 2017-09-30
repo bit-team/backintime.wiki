@@ -451,13 +451,16 @@ snapshots it should be 3.
 
 Don't be confused on the size of each snapshot. If you right click on
 preferences for a snapshot in a file manager and look for its size, it will
-look like they are all full snapshots (not incremental). But thats not
+look like they are all full snapshots (not incremental). But that's not
 (necessary) the case.
 
 To get the correct size of each snapshot with respect on the hard-links you
-can run ``du -hd1 /media/<USER>/backintime/<HOST>/<USER>/1/``
+can run: 
+``du -chd0 /media/<USER>/backintime/<HOST>/<USER>/1/*``
+Compare with option -l to count hardlinks multiple times:
+``du -chld0 /media/<USER>/backintime/<HOST>/<USER>/1/*``
 
-(``ncdu`` is a bit confusing with hard-links so I won't recommend using it)
+(``ncdu`` isn't installed by default so I won't recommend using it)
 
 --------------------------------------------------------------------------------
 
