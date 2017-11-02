@@ -20,7 +20,7 @@ Please test this Tutorial and give some feedback!
    Options``
 
 #) Use ``admin`` (default QNAP admin) as remote user. Only this user can connect
-   through SSH.
+   through SSH. Also activate on the QNAP `SFTP` on the SSH settings page.
 
 #) Path should be something like ``/share/Public/``
 
