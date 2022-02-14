@@ -267,6 +267,20 @@ There is a separate page explaining the specific setups: `Hardware-specific Setu
 Uncategorised questions
 -----------------------
 
+Version >= 1.2.0 works very slow / Unchanged files are backed up
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+After updating to >= 1.2.0, BiT does a (nearly) full backup because file 
+permissions are handled differently. Before 1.2.0 all destination file 
+permissions were set to -rw-r--r--. In 1.2.0 rsync is executed with --perms 
+option which tells rsync to preserve the source file permission. 
+That's why so many files seem to be changed.
+
+If you don't like the new behaviour, you can use "Expert Options" 
+-> "Paste additional options to rsync" -> "--no-perms --no-group --no-owner".
+
+--------------------------------------------------------------------------------
+
 How does snapshots with hard-links work?
 ++++++++++++++++++++++++++++++++++++++++
 
