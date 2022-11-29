@@ -533,7 +533,7 @@ There are three different solutions:
 
    .. code:: bash
 
-      cd /DESTINATION; tar cf - /SOURCE/* | tar xf -
+      cd /SOURCE; tar cf - * | tar -C /DESTINATION/ -xf -
 
 --------------------------------------------------------------------------------
 
