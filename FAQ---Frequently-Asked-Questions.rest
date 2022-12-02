@@ -1,13 +1,13 @@
+FAQ - Frequently Asked Questions
+####
+
 .. contents::
 
-Frequently Asked Questions
-==========================
-
 Restore
--------
+====
 
 After Restore I have duplicates with extension ".backup.20131121"
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----------------------------------------------------------------
 This is because *Backup files on restore* in Options was enabled. This is
 default setting to prevent overriding files on restore.
 
@@ -24,10 +24,9 @@ Check if this correctly listed all those files you want to delete and than run:
 
     find /path/to/files -regextype posix-basic -regex ".*\.backup\.[[:digit:]]\{8\}" -delete
 
---------------------------------------------------------------------------------
 
 Back In Time doesn't find my old Snapshots on my new Computer
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-------------------------------------------------------------
 Back In Time prior to version 1.1.0 had an option called
 *Auto Host/User/Profile ID* (hidden under *General* > *Advanced*) which will
 always use the current host- and username for the full snapshot path.
@@ -44,12 +43,6 @@ You have three options to fix this:
 - Disable *Auto Host/User/Profile ID* and change *Host* and *User* to match
   your old machine.
 
-  .. image:: img/auto_host_user_profile.png
-     :height: 738px
-     :width: 522px
-     :scale: 50 %
-     :alt: Auto Host/User/Profile ID option hidden under General > Advanced
-
 - Rename the Snapshot path
   ``/path/to/backintime/OLDHOSTNAME/OLDUSERNAME/profile_id`` to match your new
   host- and username.
@@ -58,15 +51,14 @@ You have three options to fix this:
   The *Auto Host/User/Profile ID* option is gone and it also comes with
   an assistant to restore the config from an old Snapshot on first start.
 
-################################################################################
 
 Schedule
---------
+========
 
 How does the 'Repeatedly (anacron)' schedule work?
-++++++++++++++++++++++++++++++++++++++++++++++++++
+--------------------------------------------------
 
-In fact *BackInTime* doesn't use anacron anymore. It was to inflexible. But that
+In fact *Back In Time* doesn't use anacron anymore. It was to inflexible. But that
 schedule mimics anacron.
 
 BIT will create a crontab entry which will start ``backintime --backup-job``
@@ -84,10 +76,8 @@ the next quarter hour.
 ``backintime --backup`` will always create a new snapshot. No matter how many
 time elapsed since last successful snapshot.
 
---------------------------------------------------------------------------------
-
 Will a scheduled snapshot run as soon as the computer is back on?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----------------------------------------------------------------
 
 Depends on which schedule you choose:
 
@@ -95,67 +85,57 @@ Depends on which schedule you choose:
   your computer is back on it will start the job if the given time is gone till
   last snapshot.
 
-- with ``When drive get connected (udev)`` *BackInTime* will start a snapshot as
+- with ``When drive get connected (udev)`` *Back In Time* will start a snapshot as
   soon as you connect your drive ;-)
 
 - old fashion schedules like ``Every Day`` will use cron. This will only start a
   new snapshot at the given time. If your computer is off, no snapshot will be
   created.
 
---------------------------------------------------------------------------------
-
 If I edit my crontab and add additional entries, will that be a problem for BIT as long as I don't touch its entries? What does it look for in the crontab to find its own entries?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-You can add your own crontab entries as you like. *BackInTime* will not touch them.
+You can add your own crontab entries as you like. *Back In Time* will not touch them.
 It will identify it's own entries by the comment line ``#Back In Time system
 entry, this will be edited by the gui:`` and the following command. You should
 not remove/change that line. If there are no automatic schedules defined
-*BackInTime* will add an extra comment line ``#Please don't delete these two
+*Back In Time* will add an extra comment line ``#Please don't delete these two
 lines, or all custom backintime entries are going to be deleted next time you
-call the gui options!`` which will prevent *BackInTime* to remove user defined
+call the gui options!`` which will prevent *Back In Time* to remove user defined
 schedules.
 
-################################################################################
-
 Error Handling
---------------
+==============
 
 What happens if I hibernate the computer while a backup is running?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-------------------------------------------------------------------
 
-*BackInTime* will inhibit automatic suspend/hibernate while a snapshot/restore is
+*Back In Time* will inhibit automatic suspend/hibernate while a snapshot/restore is
 running. If you manually force hibernate this will freeze the current process.
 It will continue as soon as you wake up the system again.
 
---------------------------------------------------------------------------------
-
 What happens if I power down the computer while a backup is running, or if a power outage happens?
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+--------------------------------------------------------------------------------------------------
 
 This will kill the current process. The new snapshot will stay in ``new_snapshot``
 folder. Depending on which state the process was while killing the next
 scheduled snapshot can continue the leftover ``new_snapshot`` or it will remove
 it first and start a new one.
 
---------------------------------------------------------------------------------
-
 What happens if there is not enough disk space for the current backup?
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+----------------------------------------------------------------------
 
-*BackInTime* will try to create a new snapshot but rsync will fail when there is
+*Back In Time* will try to create a new snapshot but rsync will fail when there is
 not enough space. Depending on ``Continue on errors`` setting the failed
 snapshot will be kept and marked ``With Errors`` or it will be removed.
-By default *BackInTime* will finally remove the oldest snapshots until there is
+By default *Back In Time* will finally remove the oldest snapshots until there is
 more than 1 GiB free space again.
 
-################################################################################
-
 user-callback and other PlugIns
--------------------------------
+===============================
 
 How to backup Debian/Ubuntu Package selection?
-++++++++++++++++++++++++++++++++++++++++++++++
+----------------------------------------------
 
 There is a `user-callback example`__ which will backup all package
 selections, sources and repository keys which are necessary to reinstall exactly
@@ -170,10 +150,8 @@ It will run every time a new snapshot is taken. Make sure to include
 
 __ https://github.com/bit-team/user-callback/blob/master/user-callback.apt-backup
 
---------------------------------------------------------------------------------
-
 How to restore Debian/Ubuntu Package selection?
-+++++++++++++++++++++++++++++++++++++++++++++++
+-----------------------------------------------
 
 If you made snapshots including apt-get package selection as described in the
 FAQ "`How to backup Debian/Ubuntu Package selection?`_" you can easily restore
@@ -191,8 +169,8 @@ your system after a disaster/on a new machine.
 
 #) connect your external drive with the snapshots
 
-#) Start BackInTime. It will ask you if you want to restore your
-   config. Sure you want! *BackInTime* should find your snapshots
+#) Start *Back In Time*. It will ask you if you want to restore your
+   config. Sure you want! *Back In Time* should find your snapshots
    automatically. Just select the one from which you want to
    restore the config and click Ok.
 
@@ -248,27 +226,20 @@ your system after a disaster/on a new machine.
       sudo apt-mark auto $(cat ~/.apt-backup/pkg_auto.list)
       sudo apt-mark manual $(cat ~/.apt-backup/pkg_manual.list)
 
-################################################################################
-
 Hardware-specific Setup
------------------------
+=======================
 
 How to use BIT with a specific hardware (External Harddisk, Network Attached Storage, ...)?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-------------------------------------------------------------------------------------------
 
 There is a separate page explaining the specific setups: `Hardware-specific Setups
 <https://github.com/bit-team/backintime/wiki/Hardware-Specific-Setups>`_
 
-(placeholder)
-+++++++++++++
-
-################################################################################
-
 Uncategorised questions
------------------------
+=======================
 
 Version >= 1.2.0 works very slow / Unchanged files are backed up
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+----------------------------------------------------------------
 
 After updating to >= 1.2.0, BiT does a (nearly) full backup because file 
 permissions are handled differently. Before 1.2.0 all destination file 
@@ -279,10 +250,8 @@ That's why so many files seem to be changed.
 If you don't like the new behaviour, you can use "Expert Options" 
 -> "Paste additional options to rsync" -> "--no-perms --no-group --no-owner".
 
---------------------------------------------------------------------------------
-
 How does snapshots with hard-links work?
-++++++++++++++++++++++++++++++++++++++++
+----------------------------------------
 
 From the answer on Launchpad to the question
 "`Does auto remove smart mode merge incremental backups?`__".
@@ -415,10 +384,8 @@ data for inode 2 and 3 can now get overriden.
 I hope this will shed a light on the "magic" behind BIT. If it's even more
 confusing don't hesitate to ask ;)
 
---------------------------------------------------------------------------------
-
 How to use checksum to find corrupt files periodically?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-------------------------------------------------------
 
 Starting with BIT Version 1.0.28 there is a new command line option
 ``--checksum`` which will do the same as *Use checksum to detect changes* in
@@ -450,10 +417,8 @@ For ``--checksum`` only at first Sunday per month add:
 
 Press :kbd:`CTRL` + :kbd:`O` to save and :kbd:`CTRL` + :kbd:`X` to exit (if you editor is `nano`. Maybe different depending on your default text editor).
 
---------------------------------------------------------------------------------
-
 How can I check if my snapshots are incremental (using hard-links)?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-------------------------------------------------------------------
 Please compare the inodes of a file that definitely didn't change between two
 snapshots. For this open two Terminals and ``cd`` into both snapshot folder.
 ``ls -lai`` will print a list where the first column is the inode which should
@@ -476,18 +441,16 @@ Compare with option -l to count hardlinks multiple times:
 
 (``ncdu`` isn't installed by default so I won't recommend using it)
 
---------------------------------------------------------------------------------
-
 Which additional features on top of a GUI does BIT provide over a self-configured rsync backup? I saw that it saves the names for uids and gids, so I assume it can restore correctly even if the ids change. Great! :-) Are there additional benefits?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Actually it's the other way around ;) *BackInTime* stores the user and group name
+Actually it's the other way around ;) *Back In Time* stores the user and group name
 which will make it possible to restore permissions correctly even if UID/GID
 changed. Additional it will store the current User -> UID and Group -> GID map
 so if the User/Group doesn't exist on the system during restore it will restore
 to the old UID/GID.
 
-Hard to say which additional features *BackInTime* provides. You can script all of
+Hard to say which additional features *Back In Time* provides. You can script all of
 them in your own rsync script, too. But to name some features:
 
 - Inhibit suspend/hibernate during take snapshot
@@ -495,19 +458,16 @@ them in your own rsync script, too. But to name some features:
 - Auto- and Smart-Remove
 - Plugin- and user-callback support
 
---------------------------------------------------------------------------------
-
 What is the effect of "Modify for Full System Backup"? From the dialog that follows when clicking this button, I had assumed that some kind of file system dump including boot records would happen, but the backup looks just like any normal rsync backup?
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 This is still work in progress. At the moment this only changes some default
 settings. In future it should support backing up boot sectors and
 partitioning, too.
 
---------------------------------------------------------------------------------
 
 How to move snapshots to a new hard-drive?
-++++++++++++++++++++++++++++++++++++++++++
+------------------------------------------
 
 There are three different solutions:
 
@@ -535,10 +495,8 @@ There are three different solutions:
 
       cd /SOURCE; tar cf - * | tar -C /DESTINATION/ -xf -
 
---------------------------------------------------------------------------------
-
 How to move large directory in source without duplicating backup?
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----------------------------------------------------------------
 
 If you move a file/folder in source BiT will treat it like a new file/folder and
 create a new backup file for it (not hard-linked to the old one). With large
