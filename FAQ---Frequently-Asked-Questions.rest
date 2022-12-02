@@ -455,13 +455,6 @@ them in your own rsync script, too. But to name some features:
 - Auto- and Smart-Remove
 - Plugin- and user-callback support
 
-What is the effect of "Modify for Full System Backup"? From the dialog that follows when clicking this button, I had assumed that some kind of file system dump including boot records would happen, but the backup looks just like any normal rsync backup?
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-This is still work in progress. At the moment this only changes some default
-settings. In future it should support backing up boot sectors and
-partitioning, too.
-
 
 How to move snapshots to a new hard-drive?
 ------------------------------------------
