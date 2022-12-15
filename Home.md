@@ -1,4 +1,1 @@
-Welcome to the *Back in Time* wiki!
-
-- [FAQ - Frequently Asked Questions](https://github.com/bit-team/backintime/wiki/FAQ-Frequently-Asked-Questions)
-- [Hardware Specific Setups](https://github.com/bit-team/backintime/wiki/Hardware-Specific-Setups)
+The content of the *Back in Time* wiki moved into [`FAQ.md`](https://github.com/bit-team/backintime/blob/master/FAQ.md). Please see also the [`REAMDE.md`](https://github.com/bit-team/backintime/blob/master/README.md).
